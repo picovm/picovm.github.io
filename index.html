@@ -15,7 +15,7 @@
    COLOUR white ground, near-black ink, cobalt #1240e0 for links and the numbers; night #0b0e17
    TYPE Space Grotesk 600 for headings + Inter for text, JetBrains Mono for code
    LAYOUT one 960px column; header centred like a paper's, everything below left-aligned; figures full column width */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e17);--ink:light-dark(#14161c,#e8eaf0);--soft:light-dark(#555b68,#a3a9b8);--line:light-dark(#e3e6ee,#252a38);--accent:light-dark(#1240e0,#7d9bff);--code:light-dark(#f4f6fb,#141927);--fig:light-dark(#ffffff,#e9ecf3)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e17);--ink:light-dark(#14161c,#e8eaf0);--soft:light-dark(#555b68,#a3a9b8);--line:light-dark(#e3e6ee,#252a38);--accent:light-dark(#1240e0,#7d9bff);--code:light-dark(#f4f6fb,#141927);--bar:light-dark(#b4bac8,#545c72);--fig:light-dark(#ffffff,#e9ecf3)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -60,6 +60,48 @@ details p{color:var(--ink);max-width:68ch}
 .copy:hover{border-color:var(--accent);color:var(--accent)}
 footer{padding-block:48px calc(36px + env(safe-area-inset-bottom,0px));color:var(--soft);font-size:14px}
 @media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(3){padding-left:0;border-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--line)}}
+.fig{margin:22px 0 0;padding:18px 0 4px;border-top:1px solid var(--line)}
+.fig h3{margin:0 0 4px}
+.fig .note{color:var(--soft);font-size:14px;margin:0 0 14px}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px}
+.panel h4{font:600 15px/1.3 Inter,sans-serif;margin:0 0 8px}
+.bars{--lab:7.2em}
+.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;font-size:14px;line-height:1.2}
+.row>span:first-child{padding-right:10px;color:var(--soft)}
+.row.us>span:first-child{color:var(--ink);font-weight:600}
+.track{position:relative;display:flex;align-items:center;min-height:30px}
+.track.grid{background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 20%)}
+.track.grid7{background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 17.5%)}
+.track.grid25{background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 25%);border-right:1px solid var(--line)}
+.bar{flex:none;height:14px;border-radius:0 4px 4px 0;background:var(--bar);min-width:3px}
+.us .bar{background:var(--accent)}
+.val{flex:none;margin-left:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.us .val{font-weight:600;color:var(--accent)}
+.axis{position:relative;height:20px;margin-left:var(--lab);font-size:12px;color:var(--soft)}
+.axis span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.axis span:first-child{transform:none}
+.dumb{display:block;font-size:14px;margin-top:6px}
+.dumb .head{display:flex;justify-content:space-between;gap:10px;line-height:1.3}
+.dumb .head b{font-weight:500;color:var(--soft)}
+.dumb.us .head b{color:var(--ink);font-weight:600}
+.dumb .head span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dumb.us .head span{color:var(--accent);font-weight:600}
+.dumb .track{min-height:18px}
+.seg{position:absolute;height:4px;top:7px;background:var(--bar);border-radius:2px}
+.dot{position:absolute;top:4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--bar);border:2px solid var(--bg)}
+.us .seg,.us .dot{background:var(--accent)}
+.stack{display:flex;gap:2px;height:16px;margin:8px 0 10px}
+.stack i{display:block;height:100%}
+.stack i:last-child{border-radius:0 4px 4px 0}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none;font-size:14px}
+.key li{display:flex;align-items:baseline;gap:7px}
+.key i{flex:none;width:11px;height:11px;border-radius:2px;align-self:center}
+.waffle{display:flex;flex-direction:column;gap:6px;margin:6px 0 0;font-size:14px}
+.waffle div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.waffle b{display:flex;gap:3px;padding-top:3px}
+.waffle b i{width:13px;height:13px;border-radius:2px;background:var(--bar)}
+.src{color:var(--soft);font-size:13px;margin:12px 0 0}
+@media(max-width:700px){.panels{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -154,6 +196,89 @@ with picobox.run("python:3-slim") as base:
   <figure class="arch"><img src="launch.png" width="999" height="361" alt="Launch latency of a one-shot command, broken down per runtime"></figure>
   <p>Most system calls, file operations, and network paths also run faster than under Kata on Firecracker; external bandwidth while journaling is the exception.</p>
   <figure class="arch"><img src="microbenchmarks.png" width="999" height="538" alt="Microbenchmarks relative to Kata on Firecracker for Docker, gVisor, Kata-QEMU, and Picobox"></figure>
+  <figure class="fig">
+    <h3>Branching takes 2.3–3.4 ms at any memory size; copying a checkpoint grows with it</h3>
+    <p class="note">Time to branch a Python environment holding 64 MB, 512 MB, or 2 GB of touched RAM and run <code>true</code> in the copy. Dots mark the three sizes; log scale. Baseline checkpoints sit on tmpfs.</p>
+    <div class="dumb us"><div class="head"><b>Picobox (CoW fork)</b><span>2.3 · 2.5 · 3.4 ms</span></div><div class="track grid25"><i class="seg" style="left:9%;width:4.3%"></i><i class="dot" style="left:9%"></i><i class="dot" style="left:9.9%"></i><i class="dot" style="left:13.3%"></i></div></div>
+    <div class="dumb"><div class="head"><b>Bare FC</b><span>171 · 335 · 862 ms</span></div><div class="track grid25"><i class="seg" style="left:55.8%;width:17.6%"></i><i class="dot" style="left:55.8%"></i><i class="dot" style="left:63.1%"></i><i class="dot" style="left:73.4%"></i></div></div>
+    <div class="dumb"><div class="head"><b>Kata-FC*</b><span>275 · 443 · 1,065 ms</span></div><div class="track grid25"><i class="seg" style="left:61%;width:14.7%"></i><i class="dot" style="left:61%"></i><i class="dot" style="left:66.2%"></i><i class="dot" style="left:75.7%"></i></div></div>
+    <div class="dumb"><div class="head"><b>gVisor</b><span>221 · 717 · 2,229 ms</span></div><div class="track grid25"><i class="seg" style="left:58.6%;width:25.1%"></i><i class="dot" style="left:58.6%"></i><i class="dot" style="left:71.4%"></i><i class="dot" style="left:83.7%"></i></div></div>
+    <div class="dumb"><div class="head"><b>Kata-QEMU-blk*</b><span>520 · 927 · 2,356 ms</span></div><div class="track grid25"><i class="seg" style="left:67.9%;width:16.4%"></i><i class="dot" style="left:67.9%"></i><i class="dot" style="left:74.2%"></i><i class="dot" style="left:84.3%"></i></div></div>
+    <div class="dumb"><div class="head"><b>Podman (CRIU)</b><span>638 · 1,709 · 5,149 ms</span></div><div class="track grid25"><i class="seg" style="left:70.1%;width:22.7%"></i><i class="dot" style="left:70.1%"></i><i class="dot" style="left:80.8%"></i><i class="dot" style="left:92.8%"></i></div></div>
+    <div class="bars" style="--lab:0"><div class="axis"><span style="left:0">1 ms</span><span style="left:25%">10 ms</span><span style="left:50%">100 ms</span><span style="left:75%">1 s</span><span style="left:100%;transform:translateX(-100%)">10 s</span></div></div>
+    <p class="note" style="margin-top:8px">* Kata has no branching interface, so its VMM is snapshotted directly underneath it; Kata-QEMU uses <code>virtio-blk</code> so that its filesystem can be copied too.</p>
+    <p class="src">Data: the paper, Table 3.</p>
+  </figure>
+
+  <figure class="fig">
+    <h3>One host holds tens of thousands of idle environments: 0.99 MB each fresh, 0.78 MB per branch</h3>
+    <p class="note">Idle Python environments a runtime can make in 30 s, and fit in 32 GB of host RAM. Top: launched fresh. Bottom: branched (Picobox) or restored from a snapshot (the others). Log scale.</p>
+    <div class="panels">
+      <div class="panel bars"><h4>Launched in 30 s</h4>
+        <div class="row us"><span>Picobox</span><div class="track grid"><i class="bar" style="width:68.2%"></i><span class="val">25.6k</span></div></div>
+        <div class="row"><span>Bare FC</span><div class="track grid"><i class="bar" style="width:43.4%"></i><span class="val">1,480</span></div></div>
+        <div class="row"><span>Docker</span><div class="track grid"><i class="bar" style="width:42.3%"></i><span class="val">1,305</span></div></div>
+        <div class="row"><span>gVisor</span><div class="track grid"><i class="bar" style="width:40%"></i><span class="val">999</span></div></div>
+        <div class="row"><span>Kata-QEMU</span><div class="track grid"><i class="bar" style="width:24.8%"></i><span class="val">173</span></div></div>
+        <div class="row"><span>Kata-FC</span><div class="track grid"><i class="bar" style="width:20.1%"></i><span class="val">101</span></div></div>
+        <div class="axis"><span style="left:0">10</span><span style="left:20%">100</span><span style="left:40%">1k</span><span style="left:60%">10k</span><span style="left:80%">100k</span></div>
+      </div>
+      <div class="panel bars"><h4>Launched into 32 GB</h4>
+        <div class="row us"><span>Picobox</span><div class="track grid"><i class="bar" style="width:70.1%"></i><span class="val">32.1k</span></div></div>
+        <div class="row"><span>Docker</span><div class="track grid"><i class="bar" style="width:47.6%"></i><span class="val">2,407</span></div></div>
+        <div class="row"><span>gVisor</span><div class="track grid"><i class="bar" style="width:41%"></i><span class="val">1,125</span></div></div>
+        <div class="row"><span>Bare FC</span><div class="track grid"><i class="bar" style="width:33.4%"></i><span class="val">466</span></div></div>
+        <div class="row"><span>Kata-FC</span><div class="track grid"><i class="bar" style="width:25.2%"></i><span class="val">181</span></div></div>
+        <div class="row"><span>Kata-QEMU</span><div class="track grid"><i class="bar" style="width:23%"></i><span class="val">142</span></div></div>
+        <div class="axis"><span style="left:0">10</span><span style="left:20%">100</span><span style="left:40%">1k</span><span style="left:60%">10k</span><span style="left:80%">100k</span></div>
+      </div>
+      <div class="panel bars"><h4>Branched or restored in 30 s</h4>
+        <div class="row us"><span>Picobox</span><div class="track grid"><i class="bar" style="width:68%"></i><span class="val">25.1k</span></div></div>
+        <div class="row"><span>Bare FC</span><div class="track grid"><i class="bar" style="width:52.3%"></i><span class="val">4,133</span></div></div>
+        <div class="row"><span>Kata-FC</span><div class="track grid"><i class="bar" style="width:48.4%"></i><span class="val">2,640</span></div></div>
+        <div class="row"><span>gVisor</span><div class="track grid"><i class="bar" style="width:44.8%"></i><span class="val">1,731</span></div></div>
+        <div class="row"><span>Podman</span><div class="track grid"><i class="bar" style="width:36.9%"></i><span class="val">701</span></div></div>
+        <div class="row"><span>Kata-QEMU</span><div class="track grid"><i class="bar" style="width:32.4%"></i><span class="val">419</span></div></div>
+        <div class="axis"><span style="left:0">10</span><span style="left:20%">100</span><span style="left:40%">1k</span><span style="left:60%">10k</span><span style="left:80%">100k</span></div>
+      </div>
+      <div class="panel bars"><h4>Branched or restored into 32 GB</h4>
+        <div class="row us"><span>Picobox</span><div class="track grid"><i class="bar" style="width:72.2%"></i><span class="val">40.9k</span></div></div>
+        <div class="row"><span>Bare FC</span><div class="track grid"><i class="bar" style="width:48.3%"></i><span class="val">2,594</span></div></div>
+        <div class="row"><span>Podman</span><div class="track grid"><i class="bar" style="width:46.2%"></i><span class="val">2,038</span></div></div>
+        <div class="row"><span>Kata-FC</span><div class="track grid"><i class="bar" style="width:45.5%"></i><span class="val">1,889</span></div></div>
+        <div class="row"><span>gVisor</span><div class="track grid"><i class="bar" style="width:43.1%"></i><span class="val">1,436</span></div></div>
+        <div class="row"><span>Kata-QEMU</span><div class="track grid"><i class="bar" style="width:19.7%"></i><span class="val">97</span></div></div>
+        <div class="axis"><span style="left:0">10</span><span style="left:20%">100</span><span style="left:40%">1k</span><span style="left:60%">10k</span><span style="left:80%">100k</span></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">Picobox shares the read-only image through the host page cache and demand-zeroes guest RAM; the VM-based runtimes use 68–271 MB per idle environment and Docker 13.0 MB. In the bottom panels, Kata-QEMU is Kata-QEMU-blk. Podman stops at its 2,048-container limit; Kata-QEMU-blk reaches the 128 GB host memory cap before 30 s.</p>
+    <p class="src">Data: the paper, Figures 13 and 14 and §5.2–5.3.</p>
+  </figure>
+
+  <figure class="fig">
+    <h3>The reference solutions of 98.7% of 1,067 tasks pass, and every failure has a known cause</h3>
+    <p class="note">Each task's official solution (scripted interactions for the desktop apps), checked by the task's own checker. Tasks that also fail on Docker are excluded. Linear scale.</p>
+    <div class="bars" style="--lab:8.6em">
+      <div class="row us"><span>All six suites</span><div class="track grid7"><i class="bar" style="width:69.09%"></i><span class="val">98.7%</span></div></div>
+      <div class="row"><span>Personal assistants (3 suites)</span><div class="track grid7"><i class="bar" style="width:70%"></i><span class="val">100%</span></div></div>
+      <div class="row"><span>Aider Polyglot</span><div class="track grid7"><i class="bar" style="width:69.72%"></i><span class="val">99.6%</span></div></div>
+      <div class="row"><span>SWE-bench Verified</span><div class="track grid7"><i class="bar" style="width:69.3%"></i><span class="val">99.0%</span></div></div>
+      <div class="row"><span>Terminal-Bench 2</span><div class="track grid7"><i class="bar" style="width:63.28%"></i><span class="val">90.4%</span></div></div>
+      <div class="axis"><span style="left:0">0</span><span style="left:17.5%">25%</span><span style="left:35%">50%</span><span style="left:52.5%">75%</span><span style="left:70%">100%</span></div>
+    </div>
+    <p class="note" style="margin-top:8px">The personal-assistant suites are TUA-Bench, AppWorld, and OSWorld Apps.</p>
+    <p class="note" style="margin-top:14px">The 14 failures, one square each, by cause:</p>
+    <div class="waffle">
+      <div><b><i></i><i></i><i></i><i></i><i></i></b><span>Out of scope: three run QEMU, one distributed PyTorch, one cracks passwords (all Terminal-Bench 2)</span></div>
+      <div><b><i></i><i></i><i></i><i></i></b><span>Virtual clocks: a test checks wall-clock time</span></div>
+      <div><b><i></i><i></i><i></i></b><span>One vCPU: a concurrency test requires at least two CPUs</span></div>
+      <div><b><i></i><i></i></b><span>Cooperative scheduling: the same Python 2.7 test spin-waits without yielding</span></div>
+    </div>
+    <p class="src">Data: the paper, §5.1.</p>
+  </figure>
+
+  <p>Replaying the journals of all passing tasks reproduces identical hypercall sequences. A median CLI journal is 0.18× the task's peak guest RAM; the FAQ below has the sizes.</p>
+
   <p>The <a href="https://arxiv.org/abs/2612.16603">paper</a> has the full design and evaluation.</p>
 </section>
 
